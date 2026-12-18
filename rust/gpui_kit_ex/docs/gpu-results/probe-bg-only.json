@@ -1,0 +1,319 @@
+{
+  "schema": 1,
+  "label": "bg-only",
+  "started_utc": "2026-12-18T09:33:03.877584+00:00",
+  "pid": 10168,
+  "command": [
+    "target/debug/gpu_lab",
+    "--shapes",
+    "0",
+    "--seconds",
+    "4",
+    "--warmup",
+    "2.5",
+    "--out",
+    "docs/gpu-results/render-bg-only-during-probe.json"
+  ],
+  "exit_code": 0,
+  "wall_s": 7.168,
+  "poll_interval_s": 0.25,
+  "samples_total": 29,
+  "samples_with_client": 27,
+  "apis": [
+    "Metal"
+  ],
+  "first_gpu_ns": 0,
+  "last_gpu_ns": 407773500,
+  "delta_gpu_ms": 407.774,
+  "sampled_wall_ms": 6615.1,
+  "gpu_busy_ratio_in_sampled_window": 0.06164,
+  "raw_evidence_sample_t_s": 6.8752,
+  "max_global_device_util_pct": 97,
+  "note": "gpu_busy_ratio is delta(accumulatedGPUTime) / sampled wall time for this PID only. It measures GPU execution busy time attributable to the process, not frame latency, display FPS, or global system GPU utilization. The first and last samples are taken while the process is alive; tiny lead-in/lead-out intervals are not covered.",
+  "samples": [
+    {
+      "t_s": 0.0094,
+      "poll_cost_ms": 14.22,
+      "clients": 0,
+      "gpu_ns": null,
+      "apis": [],
+      "global_device_util_pct": 97
+    },
+    {
+      "t_s": 0.2601,
+      "poll_cost_ms": 13.52,
+      "clients": 1,
+      "gpu_ns": 0,
+      "apis": [],
+      "global_device_util_pct": 15
+    },
+    {
+      "t_s": 0.5128,
+      "poll_cost_ms": 14.64,
+      "clients": 1,
+      "gpu_ns": 2335375,
+      "apis": [
+        "Metal"
+      ],
+      "global_device_util_pct": 18
+    },
+    {
+      "t_s": 0.7637,
+      "poll_cost_ms": 14.8,
+      "clients": 1,
+      "gpu_ns": 14204458,
+      "apis": [
+        "Metal"
+      ],
+      "global_device_util_pct": 37
+    },
+    {
+      "t_s": 1.0195,
+      "poll_cost_ms": 24.28,
+      "clients": 1,
+      "gpu_ns": 28162166,
+      "apis": [
+        "Metal"
+      ],
+      "global_device_util_pct": 27
+    },
+    {
+      "t_s": 1.2749,
+      "poll_cost_ms": 24.97,
+      "clients": 1,
+      "gpu_ns": 41652208,
+      "apis": [
+        "Metal"
+      ],
+      "global_device_util_pct": 16
+    },
+    {
+      "t_s": 1.5358,
+      "poll_cost_ms": 36.79,
+      "clients": 1,
+      "gpu_ns": 58280375,
+      "apis": [
+        "Metal"
+      ],
+      "global_device_util_pct": 19
+    },
+    {
+      "t_s": 1.7906,
+      "poll_cost_ms": 36.19,
+      "clients": 1,
+      "gpu_ns": 75610625,
+      "apis": [
+        "Metal"
+      ],
+      "global_device_util_pct": 19
+    },
+    {
+      "t_s": 2.0453,
+      "poll_cost_ms": 35.48,
+      "clients": 1,
+      "gpu_ns": 93133166,
+      "apis": [
+        "Metal"
+      ],
+      "global_device_util_pct": 21
+    },
+    {
+      "t_s": 2.3002,
+      "poll_cost_ms": 35.24,
+      "clients": 1,
+      "gpu_ns": 110768000,
+      "apis": [
+        "Metal"
+      ],
+      "global_device_util_pct": 20
+    },
+    {
+      "t_s": 2.5548,
+      "poll_cost_ms": 34.44,
+      "clients": 1,
+      "gpu_ns": 127513708,
+      "apis": [
+        "Metal"
+      ],
+      "global_device_util_pct": 21
+    },
+    {
+      "t_s": 2.8094,
+      "poll_cost_ms": 33.48,
+      "clients": 1,
+      "gpu_ns": 144724375,
+      "apis": [
+        "Metal"
+      ],
+      "global_device_util_pct": 20
+    },
+    {
+      "t_s": 3.0655,
+      "poll_cost_ms": 35.59,
+      "clients": 1,
+      "gpu_ns": 162152083,
+      "apis": [
+        "Metal"
+      ],
+      "global_device_util_pct": 19
+    },
+    {
+      "t_s": 3.3217,
+      "poll_cost_ms": 37.82,
+      "clients": 1,
+      "gpu_ns": 179048291,
+      "apis": [
+        "Metal"
+      ],
+      "global_device_util_pct": 19
+    },
+    {
+      "t_s": 3.5763,
+      "poll_cost_ms": 37.06,
+      "clients": 1,
+      "gpu_ns": 196105916,
+      "apis": [
+        "Metal"
+      ],
+      "global_device_util_pct": 21
+    },
+    {
+      "t_s": 3.8346,
+      "poll_cost_ms": 43.56,
+      "clients": 1,
+      "gpu_ns": 214957166,
+      "apis": [
+        "Metal"
+      ],
+      "global_device_util_pct": 19
+    },
+    {
+      "t_s": 4.0855,
+      "poll_cost_ms": 35.28,
+      "clients": 1,
+      "gpu_ns": 231556125,
+      "apis": [
+        "Metal"
+      ],
+      "global_device_util_pct": 19
+    },
+    {
+      "t_s": 4.3316,
+      "poll_cost_ms": 25.77,
+      "clients": 1,
+      "gpu_ns": 244846916,
+      "apis": [
+        "Metal"
+      ],
+      "global_device_util_pct": 16
+    },
+    {
+      "t_s": 4.5917,
+      "poll_cost_ms": 35.97,
+      "clients": 1,
+      "gpu_ns": 261306583,
+      "apis": [
+        "Metal"
+      ],
+      "global_device_util_pct": 19
+    },
+    {
+      "t_s": 4.846,
+      "poll_cost_ms": 34.4,
+      "clients": 1,
+      "gpu_ns": 279428375,
+      "apis": [
+        "Metal"
+      ],
+      "global_device_util_pct": 19
+    },
+    {
+      "t_s": 5.1017,
+      "poll_cost_ms": 35.91,
+      "clients": 1,
+      "gpu_ns": 296483833,
+      "apis": [
+        "Metal"
+      ],
+      "global_device_util_pct": 20
+    },
+    {
+      "t_s": 5.3567,
+      "poll_cost_ms": 35.73,
+      "clients": 1,
+      "gpu_ns": 313527000,
+      "apis": [
+        "Metal"
+      ],
+      "global_device_util_pct": 19
+    },
+    {
+      "t_s": 5.6119,
+      "poll_cost_ms": 35.96,
+      "clients": 1,
+      "gpu_ns": 331865583,
+      "apis": [
+        "Metal"
+      ],
+      "global_device_util_pct": 20
+    },
+    {
+      "t_s": 5.8667,
+      "poll_cost_ms": 35.61,
+      "clients": 1,
+      "gpu_ns": 349219333,
+      "apis": [
+        "Metal"
+      ],
+      "global_device_util_pct": 19
+    },
+    {
+      "t_s": 6.1213,
+      "poll_cost_ms": 34.64,
+      "clients": 1,
+      "gpu_ns": 366567083,
+      "apis": [
+        "Metal"
+      ],
+      "global_device_util_pct": 20
+    },
+    {
+      "t_s": 6.3756,
+      "poll_cost_ms": 33.28,
+      "clients": 1,
+      "gpu_ns": 383268875,
+      "apis": [
+        "Metal"
+      ],
+      "global_device_util_pct": 20
+    },
+    {
+      "t_s": 6.6217,
+      "poll_cost_ms": 24.34,
+      "clients": 1,
+      "gpu_ns": 396404708,
+      "apis": [
+        "Metal"
+      ],
+      "global_device_util_pct": 17
+    },
+    {
+      "t_s": 6.8752,
+      "poll_cost_ms": 23.7,
+      "clients": 1,
+      "gpu_ns": 407773500,
+      "apis": [
+        "Metal"
+      ],
+      "global_device_util_pct": 15
+    },
+    {
+      "t_s": 7.1309,
+      "poll_cost_ms": 30.57,
+      "clients": 0,
+      "gpu_ns": null,
+      "apis": [],
+      "global_device_util_pct": 30
+    }
+  ]
+}

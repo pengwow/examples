@@ -1,0 +1,2 @@
+GPU_LAB_READY pid=10168
+gpu_lab: wrote docs/gpu-results/render-bg-only-during-probe.json (240 samples, median 59.98 fps, 0 frames > 25 ms)

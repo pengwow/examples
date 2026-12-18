@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "binary": "gpu_lab",
+  "pid": 10059,
+  "backend": "gpui-kit 1.0.0 / gpui 0.3.0, macOS Apple Metal renderer",
+  "window": {"width_px": 1200, "height_px": 800, "scale_factor": 2},
+  "shapes": 300,
+  "shape_size_px": 112,
+  "warmup_s": 2.5,
+  "duration_s": 4,
+  "samples": 240,
+  "fps_mean_from_arithmetic_mean_interval": 60.001,
+  "fps_from_median_interval": 59.994,
+  "frames_over_25ms": 0,
+  "frame_ms": {"min": 16.240, "mean": 16.667, "median": 16.668, "p95": 16.814, "p99": 16.877, "max": 16.914},
+  "note": "Frame intervals are render-callback deltas including vsync waiting and CPU scene encoding; they are not pure GPU execution durations."
+}

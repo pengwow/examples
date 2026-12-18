@@ -1,0 +1,11 @@
+Raw ioreg AGXDeviceUserClient blocks for the sampled process, at the sample with the largest nonzero accumulated GPU time.
+Sample time: 6.8824 s after probe start.
+Source: ioreg -l -w0 -r -c AGXDeviceUserClient
+
+<class AGXDeviceUserClient, id 0x100038397, !registered, !matched, active, busy 0, retain 5>
+    {
+      "AppUsage" = ({"API"="Metal","lastSubmittedTime"=252045689905500,"accumulatedGPUTime"=1224435333})
+      "IOUserClientCreator" = "pid 10262, gpu_lab"
+      "CommandQueueCount" = 1
+      "CommandQueueCountMax" = 1
+    }

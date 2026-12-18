@@ -1,0 +1,2 @@
+GPU_LAB_READY pid=10357
+gpu_lab: wrote docs/gpu-results/render-heavy-3000-during-probe.json (240 samples, median 60.00 fps, 0 frames > 25 ms)

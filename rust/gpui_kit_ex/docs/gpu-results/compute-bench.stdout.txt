@@ -1,0 +1,8 @@
+metal_compute_bench: 4194304 floats x 32 iterations, 5 trials
+  Metal device: Apple M4 (registryID 4294968238, unified memory: true)
+  GPU wall median: 3.878 ms (GPU timestamp median: 3.284 ms)
+  CPU single median: 1279.09 ms
+  CPU 10 threads median: 222.68 ms
+  Speedup vs single: 329.8x; vs all threads: 57.4x
+  max abs error: single 1.1920929e-07, threads 1.1920929e-07; finite: true
+  report: /Volumes/ExtDisk/workspace/codes/examples/rust/gpui_kit_ex/docs/gpu-results/compute-bench.json

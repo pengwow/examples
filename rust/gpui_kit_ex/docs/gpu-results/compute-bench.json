@@ -1,0 +1,86 @@
+{
+  "benchmark" : "metal_compute_bench",
+  "correctness" : {
+    "all_finite" : true,
+    "cpu_allthreads_output_mean" : 0.96462545030556157,
+    "cpu_single_output_mean" : 0.96462545030556157,
+    "element_count" : 4194304,
+    "gpu_output_mean" : 0.96462550352389087,
+    "gpu_vs_cpu_allthreads_max_abs_error" : 1.1920928955078125e-07,
+    "gpu_vs_cpu_single_max_abs_error" : 1.1920928955078125e-07,
+    "max_abs_error_index_vs_cpu_single" : 0,
+    "note" : "GPU and CPU use different math libraries\/rounding, so bitwise equality is not expected. Both run the identical recurrence and are compared element by element.",
+    "passed" : true,
+    "tolerance" : 0.0001
+  },
+  "host" : {
+    "cpu" : "Apple M4",
+    "logical_cpus" : 10,
+    "model" : "Mac16,12",
+    "os" : "Version 27.2.1 (Build 26B131)"
+  },
+  "metal_device" : {
+    "has_unified_memory" : true,
+    "max_threads_per_threadgroup" : 1024,
+    "name" : "Apple M4",
+    "recommended_max_working_set_bytes" : 12713115648,
+    "registry_id" : 4294968238
+  },
+  "notes" : [
+    "GPU kernel compiled from source at runtime by Metal; it does not read from the CPU output.",
+    "CPU timings cover only the scalar\/Dispatch compute loops; GPU wall timings cover submission through command-buffer completion, excluding buffer reset and output comparison.",
+    "This benchmark tests only this transcendental-heavy scalar recurrence. It is not a general claim that every workload is N times faster on a GPU."
+  ],
+  "schema" : 1,
+  "speedup" : {
+    "definition" : "CPU median wall time \/ GPU median wall time; GPU wall time includes command submission and waiting for completion. Larger is faster.",
+    "gpu_vs_cpu_allthreads_by_wall_median" : 57.423845482773501,
+    "gpu_vs_cpu_single_by_wall_median" : 329.8464093219074
+  },
+  "started_utc" : "2026-12-18T09:33:33Z",
+  "timing_ms" : {
+    "cpu_allthreads_wall" : [
+      288.84091599999999,
+      222.680083,
+      231.24683300000001,
+      215.20191599999998,
+      213.375541
+    ],
+    "cpu_allthreads_wall_median" : 222.680083,
+    "cpu_single_wall" : [
+      1279.089291,
+      1274.7030420000001,
+      1292.631208,
+      1271.8162500000001,
+      1520.209333
+    ],
+    "cpu_single_wall_median" : 1279.089291,
+    "gpu_internal_command_buffer" : [
+      3.2842500077094883,
+      3.2772500126156956,
+      3.1790000211913139,
+      4.6578333422075957,
+      3.2842500077094883
+    ],
+    "gpu_internal_median" : 3.2842500077094883,
+    "gpu_wall" : [
+      4.9177919999999995,
+      3.7890839999999999,
+      3.735125,
+      4.9917499999999997,
+      3.8778329999999999
+    ],
+    "gpu_wall_median" : 3.8778329999999999
+  },
+  "workload" : {
+    "bytes_per_float" : 4,
+    "cpu_threads_for_parallel_reference" : 10,
+    "elements" : 4194304,
+    "input_bytes" : 16777216,
+    "iterations" : 32,
+    "operation" : "x <- 0.55*sin(1.37*x+0.19) + 0.45*cos(0.73*x-0.31) + 0.0001",
+    "threadgroup_width" : 256,
+    "threadgroups" : 16384,
+    "trials" : 5
+  }
+}

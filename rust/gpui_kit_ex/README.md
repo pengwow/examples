@@ -166,6 +166,11 @@ Theme::change(next, None, cx);
 | [Cargo.toml](Cargo.toml) | 包定义、唯一的运行时依赖、可选 `driver` feature |
 | [src/main.rs](src/main.rs) | 应用启动、`LabView` 状态与事件、全部界面的声明式渲染 |
 | [src/model.rs](src/model.rs) | 纯状态模型、问候语/摘要派生与单元测试 |
+| [src/bin/gpu_lab.rs](src/bin/gpu_lab.rs) | 独立的 GPU 动画实验台：可调图元数、帧间隔统计、自动退出 |
+| [tools/gpu_probe.py](tools/gpu_probe.py) | macOS 探针：按 PID 读取 `AGXDeviceUserClient` 的 Metal GPU 时间 |
+| [tools/metal_compute_bench.swift](tools/metal_compute_bench.swift) | 同一数值递推的 Metal 与 CPU 基准，含逐元素正确性校验 |
+| [tools/run_gpu_benchmarks.sh](tools/run_gpu_benchmarks.sh) | 依次重跑帧节奏、GPU 探针与计算基准 |
+| [docs/gpu-verification.md](docs/gpu-verification.md) | GPU 使用证据、性能数据、局限与复现命令 |
 | [Cargo.lock](Cargo.lock) | 依赖版本锁定 |
 | [docs/superpowers/specs/2026-12-18-gpui-kit-lab-design.md](../../docs/superpowers/specs/2026-12-18-gpui-kit-lab-design.md) | 实现前的设计规格（位于仓库 `docs/`） |
 
@@ -198,6 +203,18 @@ cargo run --features driver
 ```
 
 日常学习直接运行 `cargo run` 即可，不需要启用该 feature。driver 的脚本协议见 [GPUI Kit Driver 文档](https://gpui-kit.com/docs/driver)。
+
+## GPU 使用与性能验证
+
+上面的学习示例在 macOS 上由 GPUI 的默认 Metal 渲染器绘制。新增的独立实验台 `gpu_lab` 用来把这件事量化（不影响主示例）：
+
+- **是否用 GPU**：3000 个移动图元时，`ioreg` 中 `gpu_lab` 这个 PID 的 `AGXDeviceUserClient` 客户端报告 `API=Metal`，采样窗口内 `accumulatedGPUTime` 增加 **4863.84 ms / 6609.1 ms = 73.59%**；300 图元为 18.49%，只画背景为 6.16%。GPU 时间随图元数上升，可直接归因到该进程。
+- **渲染吞吐**：1200×800 逻辑像素（2400×1600 物理像素）、3000 个移动半透明圆角矩形，两轮各 4 秒均为 240 帧，中位帧间隔 16.665/16.667 ms（**60.00 fps**，60 Hz 刷新上限），0 个 >25 ms 帧。8000 图元时平均回落到约 49 fps，出现 34 个 >25 ms 帧。
+- **GPU 比 CPU 快多少**：同一份 4,194,304 个 float32 × 32 轮 `sin/cos` 递推，Metal 墙钟中位 **3.878 ms**；CPU 单线程 **1279.09 ms**（慢 **329.8×**），10 线程 **222.68 ms**（慢 **57.4×**）。输出最大绝对误差 1.19e-7，全部有限。
+
+完整证据、局限（这些数字只代表本机、本负载、本构建）和复现命令见 **[docs/gpu-verification.md](docs/gpu-verification.md)**；原始 JSON 在 [docs/gpu-results/](docs/gpu-results/)。一键重跑：`tools/run_gpu_benchmarks.sh debug docs/gpu-results`。
+
+验证环境的 UI 数据来自 dev 构建；计算基准的 Swift 代码用 `-O` 编译。
 
 ## 验证记录
 
