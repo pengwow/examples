@@ -1,0 +1,19 @@
+[package]
+name = "gpui_kit_ex"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "An interactive desktop playground for learning GPUI Kit."
+
+[dependencies]
+gpui-kit = "1"
+
+[features]
+# Optional upstream driver for scripted native inspection.
+# Run with: cargo run --features driver
+driver = ["gpui-kit/driver"]
+
+# Keep debug builds lighter, matching the upstream workspace's approach.
+[profile.dev]
+debug = "limited"
+split-debuginfo = "unpacked"
